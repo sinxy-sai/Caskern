@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="color-scheme" content="light">
+ <title>Caskern · 容器</title>
+ <link rel="icon" href="/favicon.ico">
+ <link rel="stylesheet" href="/style.css">
+ <script defer src="/app.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="cube" viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></symbol>
+ <symbol id="layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+ <symbol id="refresh" viewBox="0 0 24 24"><path d="M21 4v6h-6M3 20v-6h6M4 9a8.5 8.5 0 0 1 14-3l3 4M3 14l3 4a8.5 8.5 0 0 0 14-3"/></symbol>
+ <symbol id="searchIcon" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.5q0-1.5 1.5-.7L20 11q1.5 1 0 2L7.5 20.2q-1.5.8-1.5-.7Z"/></symbol>
+ <symbol id="stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></symbol>
+ <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5.5 6l1 14q0 1 1 1h9q1 0 1-1l1-14M10 10v7m4-7v7"/></symbol>
+ <symbol id="log" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></symbol>
+ <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+ <symbol id="link" viewBox="0 0 24 24"><path d="M7 17 19 5M7 5h12v12"/></symbol>
+ <symbol id="server" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 6.5h1M7 17.5h1"/></symbol>
+</svg>
+<header>
+ <div class="wrap top">
+  <div class="brand"><img src="mark.svg" alt="">Caskern</div>
+  <nav aria-label="资源">
+   <button data-page="containers" class="active"><svg><use href="#cube"/></svg>容器</button>
+   <button data-page="images"><svg><use href="#layers"/></svg>镜像</button>
+  </nav>
+  <div class="health"><i></i><span id="online">正在连接</span></div>
+  <span id="version"></span>
+ </div>
+</header>
+<main class="wrap">
+ <section class="hero">
+  <h1 id="heading">容器概览</h1>
+  <div class="stats">
+   <div><b id="running">–</b><span>运行中</span></div>
+   <div><b id="stopped">–</b><span>已停止</span></div>
+   <div><b id="imageCount">–</b><span>本地镜像</span></div>
+  </div>
+ </section>
+ <div class="tools">
+  <div id="filters" role="group" aria-label="按状态筛选">
+   <button class="selected" data-filter="all">全部</button>
+   <button data-filter="running">运行中</button>
+   <button data-filter="stopped">已停止</button>
+  </div>
+  <h2 id="imageTitle" hidden>本地镜像</h2>
+  <label class="search"><svg><use href="#searchIcon"/></svg><input id="search" type="search" aria-label="搜索" placeholder="搜索容器或镜像" autocomplete="off"></label>
+  <button class="iconBtn outlined" title="刷新" id="reload" aria-label="刷新"><svg><use href="#refresh"/></svg></button>
+  <button class="primary" id="create"><svg><use href="#plus"/></svg>新建容器</button>
+ </div>
+ <div class="panel" id="panel" aria-live="polite"></div>
+ <footer>
+  <div><svg><use href="#server"/></svg><span id="platform">本地引擎</span></div>
+  <a href="https://github.com/sinxy-sai/Caskern" target="_blank" rel="noopener noreferrer">GitHub <svg><use href="#link"/></svg></a>
+ </footer>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle">
+ <div class="dialogTop"><h2 id="modalTitle"></h2><button id="dismiss" class="iconBtn" aria-label="关闭"><svg><use href="#close"/></svg></button></div>
+ <form id="form">
+  <div id="fields"></div>
+  <p id="failure" role="alert" hidden></p>
+  <div class="controls"><button type="button" id="cancel" class="outlined">取消</button><button id="submit" class="primary">确认</button></div>
+ </form>
+</dialog>
+<div id="notice" role="status" hidden></div>
+</body>
+</html>

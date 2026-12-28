@@ -1,0 +1,9 @@
+/dist/
+/Caskern-D6-Icons.zip
+/cmd/caskern/payload/linux.gz
+*.syso
+/caskern
+/caskern.exe
+*.test
+*.out
+.DS_Store

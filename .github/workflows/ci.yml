@@ -1,0 +1,40 @@
+name: Caskern CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: 'stable'
+      - name: Check formatting, vet and test
+        run: |
+          test -z "$(gofmt -l ./cmd ./internal ./scripts)"
+          go vet ./...
+          go test -race ./...
+          node --check internal/dashboard/static/app.js
+      - name: Build static engine and cross-compile
+        env:
+          CGO_ENABLED: '0'
+        run: |
+          go build -trimpath -o dist/caskern ./cmd/caskern
+          GOARCH=arm64 go build -trimpath -o dist/caskern-arm64 ./cmd/caskern
+          GOOS=windows GOARCH=amd64 go build -trimpath -o dist/launcher.exe ./cmd/caskern
+      - name: Exercise real Linux containers
+        run: sudo bash scripts/smoke.sh ./dist/caskern
+      - name: Pull Alpine and run a shell from Docker Hub
+        if: github.event_name != 'pull_request'
+        run: |
+          sudo ./dist/caskern run --rm alpine:3.21 /bin/sh -c 'test "$$" -eq 1 && cat /etc/alpine-release'
