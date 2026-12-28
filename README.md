@@ -17,6 +17,8 @@
 
 Caskern 直接使用 Linux 命名空间、OverlayFS 和 cgroup v2。无需安装 Docker、containerd 或 runc。每个运行中的容器有一个监控进程，关闭控制台后仍可用命令行管理它。
 
+**想了解容器原理？** 阅读[《从一条 run 命令读懂 Docker 和 Caskern》](https://github.com/sinxy-sai/Caskern/blob/main/docs/architecture.md)，对照两套架构和 Go 源码，再用三个离线实验观察 PID、文件写入、资源限额和退出码。
+
 **适用范围**　用于学习容器原理和在本机执行可信程序。需要 Linux root 权限，容器共享宿主内核。本版没有用户命名空间映射、完整的 seccomp 策略或独立虚拟机隔离。请勿用于运行不可信代码或多租户生产环境。
 
 ## 快速开始
